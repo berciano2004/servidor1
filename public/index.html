@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat App - Room</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Puter.js script -->
+    <script src="https://js.puter.com/v2/"></script>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-robot"></i> AI Chat
+        </div>
+        <div class="user-controls">
+            <span id="welcome-msg"></span>
+            <a href="admin.html" id="admin-link" class="hidden btn secondary small">Admin Panel</a>
+            <button id="logout-btn" class="btn secondary small">Salir</button>
+        </div>
+    </nav>
+
+    <main class="chat-container glass-panel">
+        <div class="messages" id="messages">
+            <!-- Messages go here -->
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="chat-input" placeholder="Escribe un mensaje o prompt para la IA...">
+            
+            <input type="file" id="file-input" accept="image/*" class="hidden">
+            <button class="btn icon-btn" onclick="document.getElementById('file-input').click()" title="Subir foto">
+                <i class="fa-solid fa-image"></i>
+            </button>
+            <button class="btn primary" id="send-btn" title="Enviar mensaje">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+            <button class="btn magic-btn" id="ai-btn" title="Generar con IA (Puter.js)">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> AI
+            </button>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
